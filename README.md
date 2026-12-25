@@ -89,3 +89,86 @@ jobs:
     <rescap:Capability Name="broadFileSystemAccess" />
   </Capabilities>
 </Package>
+<Page
+    x:Class="XboxHub.MainPage"
+    xmlns="http://microsoft.com"
+    xmlns:x="http://microsoft.com"
+    Background="#121212"
+    RequestedTheme="Dark">
+
+    <Grid Padding="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Orientation="Horizontal" Spacing="20" Margin="0,0,0,25">
+            <TextBlock Text="XboxHub" FontSize="36" FontWeight="Bold" Foreground="#107C10"/>
+            <TextBlock Text="Emulatoren • USB ISO-Manager • Updates" FontSize="18" VerticalAlignment="Center" Foreground="#AAAAAA"/>
+        </StackPanel>
+
+        <!-- Hauptbereich -->
+        <Pivot Grid.Row="1">
+            <!-- Tab 1: Emulatoren -->
+            <PivotItem Header="Emulatoren">
+                <StackPanel Orientation="Horizontal" Spacing="25" Margin="0,20,0,0">
+                    <Button Width="260" Height="160" Click="LaunchDolphin_Click" Background="#1E1E1E">
+                        <StackPanel>
+                            <TextBlock Text="Dolphin" FontSize="24" FontWeight="Bold"/>
+                            <TextBlock Text="GameCube &amp; Wii" Foreground="#AAAAAA" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Width="260" Height="160" Click="LaunchNXBox_Click" Background="#1E1E1E">
+                        <StackPanel>
+                            <TextBlock Text="NXBox" FontSize="24" FontWeight="Bold"/>
+                            <TextBlock Text="Nintendo Switch" Foreground="#AAAAAA" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </PivotItem>
+
+            <!-- Tab 2: USB & Dateimanager -->
+            <PivotItem Header="USB &amp; ISO-Manager">
+                <Grid Margin="0,20,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,0,0,15">
+                        <Button Content="USB-Laufwerke scannen" Click="ScanUsb_Click" Background="#107C10"/>
+                        <Button Content="ISO / ROM Datei auswählen" Click="PickRomFile_Click"/>
+                        <Button Content="Ausgewählte Datei in Spiele-Ordner kopieren" Click="CopyToLocal_Click"/>
+                    </StackPanel>
+
+                    <ListView x:Name="FileListView" Grid.Row="1" Background="#1A1A1A" Padding="10">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="15" Padding="5">
+                                    <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Path}" FontSize="14" Foreground="#888888" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </PivotItem>
+
+            <!-- Tab 3: Updates -->
+            <PivotItem Header="Updates &amp; Device Portal">
+                <StackPanel Spacing="15" Margin="0,20,0,0" MaxWidth="600" HorizontalAlignment="Left">
+                    <TextBlock Text="App- &amp; Emulator-Updates verwalten" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="Auf der Xbox werden Updates (neue .msix / .appx Pakete) vom USB-Stick über das lokale Xbox Device Portal installiert." TextWrapping="Wrap" Foreground="#CCCCCC"/>
+                    <Button Content="Update-Paket (.msix) auf USB suchen" Click="CheckUsbUpdate_Click" Background="#107C10"/>
+                    <Button Content="Xbox Device Portal öffnen (Updates installieren)" Click="OpenDevicePortal_Click"/>
+                </StackPanel>
+            </PivotItem>
+        </Pivot>
+
+        <!-- Statusleiste -->
+        <TextBlock x:Name="StatusText" Grid.Row="2" Text="Bereit." Foreground="#107C10" FontSize="16" Margin="0,15,0,0"/>
+    </Grid>
+</Page>
