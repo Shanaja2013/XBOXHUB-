@@ -1,0 +1,45 @@
+name: Build XboxHub
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore solution
+        run: msbuild XboxHub.sln /t:Restore /p:Configuration=Release
+
+      - name: Build XboxHub
+        run: >
+          msbuild XboxHub.sln
+          /t:Build
+          /p:Configuration=Release
+          /p:Platform=x64
+          /p:AppxBundle=Never
+          /p:UapAppxPackageBuildMode=SideloadOnly
+          /p:AppxPackageSigningEnabled=false
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: XboxHub-build
+          path: |
+            **/AppPackages/**/*.msix
+            **/AppPackages/**/*.msixbundle
+            **/bin/**/*.dll
+            **/bin/**/*.exe
